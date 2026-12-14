@@ -32,7 +32,7 @@ SkyPath turns a satellite image and a plain-English command, such as *"fly over 
 ```mermaid
 flowchart LR
     A[Satellite image<br/>+ corner GPS] --> C
-    B[Command<br/>"fly over the buildings at 80 m"] --> P[Gemini / keyword parser]
+    B["Command<br/>fly over the buildings at 80 m"] --> P[Gemini / keyword parser]
     P --> C[IPA chain<br/>30 stages]
     C --> D[Class detector<br/>building · water · road · tree · field]
     D --> V{{Optional<br/>Gemini verify / fuse}}
