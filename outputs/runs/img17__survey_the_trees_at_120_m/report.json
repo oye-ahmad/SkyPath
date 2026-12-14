@@ -1,0 +1,176 @@
+{
+  "command": "survey the trees at 120 m",
+  "parser": "gemini",
+  "llm_model": "gemini-flash-lite-latest",
+  "vlm_mode": "off",
+  "request": {
+    "classes": [
+      "vegetation"
+    ],
+    "modes": {
+      "vegetation": "area"
+    },
+    "altitude_m": 120.0,
+    "return_home": true,
+    "loiter_s": 0.0,
+    "order": "shortest",
+    "max_targets": null
+  },
+  "image": {
+    "size_px": [
+      512,
+      512
+    ],
+    "metres_per_pixel": [
+      1.501,
+      1.472
+    ],
+    "nw": [
+      42.874658333333336,
+      -85.34922222222222
+    ],
+    "se": [
+      42.86788055555556,
+      -85.33978888888889
+    ]
+  },
+  "image_quality": {
+    "before": {
+      "entropy_bits": 6.532,
+      "rms_contrast": 29.45,
+      "sharpness_lap_var": 870.3,
+      "colourfulness": 25.0,
+      "mean_brightness": 168.1,
+      "noise_sigma": 5.93
+    },
+    "denoise_psnr_db": 36.26,
+    "denoise_ssim": 0.8961,
+    "gamma": 1.4,
+    "after": {
+      "entropy_bits": 7.273,
+      "rms_contrast": 46.78,
+      "sharpness_lap_var": 5946.0,
+      "colourfulness": 17.48,
+      "mean_brightness": 139.9,
+      "noise_sigma": 2.965
+    }
+  },
+  "detections": {
+    "vegetation": {
+      "count": 2,
+      "kind": "area",
+      "notes": {
+        "cover_pct": 25.5
+      }
+    }
+  },
+  "vlm": null,
+  "planning": {
+    "camera_footprint_m": 168.0,
+    "per_class": {
+      "vegetation": {
+        "mode": "area",
+        "sweep_spacing_m": 134.4,
+        "sweeps": 6,
+        "sweep_angles_deg": [
+          90.0,
+          10.0
+        ],
+        "target_area_m2": 147708.0
+      }
+    }
+  },
+  "metrics": {
+    "optimised": {
+      "distance_m": 2985.8,
+      "flight_time_s": 481.9,
+      "n_waypoints": 12,
+      "n_turns": 9,
+      "total_turn_deg": 694.5,
+      "coverage_pct": {
+        "vegetation": 92.4
+      },
+      "extra": {}
+    },
+    "unoptimised_detection_order": {
+      "distance_m": 3745.8,
+      "flight_time_s": 564.6,
+      "n_waypoints": 12,
+      "n_turns": 10,
+      "total_turn_deg": 1335.2,
+      "coverage_pct": null,
+      "extra": {}
+    },
+    "distance_saving_pct": 20.3,
+    "time_saving_pct": 14.6
+  },
+  "home": {
+    "lat": 42.87398055555556,
+    "lon": -85.34827888888888
+  },
+  "waypoints": [
+    {
+      "lat": 42.87145477,
+      "lon": -85.34838916
+    },
+    {
+      "lat": 42.8708326,
+      "lon": -85.34838916
+    },
+    {
+      "lat": 42.86970738,
+      "lon": -85.34838916
+    },
+    {
+      "lat": 42.86891311,
+      "lon": -85.34838916
+    },
+    {
+      "lat": 42.8682115,
+      "lon": -85.34505693
+    },
+    {
+      "lat": 42.86949557,
+      "lon": -85.34505693
+    },
+    {
+      "lat": 42.87159084,
+      "lon": -85.33981548
+    },
+    {
+      "lat": 42.87140234,
+      "lon": -85.34130333
+    },
+    {
+      "lat": 42.86952205,
+      "lon": -85.34339082
+    },
+    {
+      "lat": 42.86789379,
+      "lon": -85.34339082
+    },
+    {
+      "lat": 42.86834388,
+      "lon": -85.34672305
+    },
+    {
+      "lat": 42.87199753,
+      "lon": -85.34672305
+    }
+  ],
+  "files": {
+    "folder": "/home/user/w/uav_mission/outputs/runs/img17__survey_the_trees_at_120_m",
+    "waypoints": "/home/user/w/uav_mission/outputs/runs/img17__survey_the_trees_at_120_m/img17.waypoints",
+    "detections": "/home/user/w/uav_mission/outputs/runs/img17__survey_the_trees_at_120_m/1_detections.png",
+    "route": "/home/user/w/uav_mission/outputs/runs/img17__survey_the_trees_at_120_m/2_route.png",
+    "sitl_command": "sim_vehicle.py -v ArduCopter --console --map -l 42.87398056,-85.34827889,0,0",
+    "ipa_contact_sheet": "/home/user/w/uav_mission/outputs/runs/img17__survey_the_trees_at_120_m/ipa_contact_sheet.png"
+  },
+  "timings_s": {
+    "parse_s": 0.996,
+    "ipa_s": 2.363,
+    "detect_s": 0.035,
+    "plan_s": 0.007,
+    "total_s": 4.059
+  }
+}

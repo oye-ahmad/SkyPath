@@ -1,0 +1,8 @@
+Class building  (tau = 30 m)
+  TP 105  FP 157  FN 320
+  Precision 0.401  Recall 0.247  F1 0.306
+  Mean localisation error of matches: 9.6 m
+  KNN error (UAV-VLA definition): mean 87.0  median 74.8  max 193.4 m
+  Total path (closed, 30 imgs): detection order 89.62 km, NN 66.22 km, NN+2-opt 62.54 km (30.2% shorter)
+  Runtime for all images: 0.76 s
+  Per-image results and overlays in outputs/eval_building

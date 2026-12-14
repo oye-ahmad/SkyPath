@@ -1,0 +1,176 @@
+{
+  "command": "fly over the buildings at 80 m",
+  "parser": "gemini",
+  "llm_model": "gemini-3.5-flash",
+  "vlm_mode": "verify",
+  "request": {
+    "classes": [
+      "building"
+    ],
+    "modes": {
+      "building": "points"
+    },
+    "altitude_m": 80.0,
+    "return_home": true,
+    "loiter_s": 0.0,
+    "order": "shortest",
+    "max_targets": null
+  },
+  "image": {
+    "size_px": [
+      512,
+      512
+    ],
+    "metres_per_pixel": [
+      1.507,
+      1.467
+    ],
+    "nw": [
+      42.8028,
+      -85.67417777777779
+    ],
+    "se": [
+      42.79604722222222,
+      -85.66471944444444
+    ]
+  },
+  "image_quality": {
+    "before": {
+      "entropy_bits": 7.515,
+      "rms_contrast": 46.46,
+      "sharpness_lap_var": 3462.8,
+      "colourfulness": 22.01,
+      "mean_brightness": 139.6,
+      "noise_sigma": 20.756
+    },
+    "denoise_psnr_db": 30.43,
+    "denoise_ssim": 0.8962,
+    "gamma": 1.209,
+    "after": {
+      "entropy_bits": 7.851,
+      "rms_contrast": 64.8,
+      "sharpness_lap_var": 14613.2,
+      "colourfulness": 16.03,
+      "mean_brightness": 122.7,
+      "noise_sigma": 28.169
+    }
+  },
+  "detections": {
+    "building": {
+      "count": 14,
+      "kind": "points",
+      "notes": {
+        "L_threshold": 192.0,
+        "tophat_threshold": 90.3,
+        "regions_after_watershed": 50
+      }
+    }
+  },
+  "vlm": {
+    "building": {
+      "verified_kept": 14,
+      "verified_rejected": 12
+    }
+  },
+  "planning": {
+    "camera_footprint_m": 112.0,
+    "per_class": {
+      "building": {
+        "mode": "points",
+        "targets": 14,
+        "waypoints_after_clustering": 10,
+        "tour_length_by_method_m": {
+          "detection_order": 3813.4,
+          "nearest_neighbour": 3492.2,
+          "2opt": 2883.8,
+          "2opt_oropt": 2883.8
+        }
+      }
+    }
+  },
+  "metrics": {
+    "optimised": {
+      "distance_m": 2883.8,
+      "flight_time_s": 421.4,
+      "n_waypoints": 10,
+      "n_turns": 9,
+      "total_turn_deg": 734.6,
+      "coverage_pct": {
+        "building": 100.0
+      },
+      "extra": {}
+    },
+    "unoptimised_detection_order": {
+      "distance_m": 3590.1,
+      "flight_time_s": 515.0,
+      "n_waypoints": 14,
+      "n_turns": 13,
+      "total_turn_deg": 1400.8,
+      "coverage_pct": null,
+      "extra": {}
+    },
+    "distance_saving_pct": 19.7,
+    "time_saving_pct": 18.2
+  },
+  "home": {
+    "lat": 42.80212472222222,
+    "lon": -85.67323194444445
+  },
+  "waypoints": [
+    {
+      "lat": 42.80270254,
+      "lon": -85.67223762
+    },
+    {
+      "lat": 42.80215261,
+      "lon": -85.67076601
+    },
+    {
+      "lat": 42.80250275,
+      "lon": -85.66505836
+    },
+    {
+      "lat": 42.80120593,
+      "lon": -85.66973382
+    },
+    {
+      "lat": 42.80117316,
+      "lon": -85.67069303
+    },
+    {
+      "lat": 42.8002101,
+      "lon": -85.67049089
+    },
+    {
+      "lat": 42.79861533,
+      "lon": -85.6706119
+    },
+    {
+      "lat": 42.7964153,
+      "lon": -85.6674074
+    },
+    {
+      "lat": 42.79750681,
+      "lon": -85.67316604
+    },
+    {
+      "lat": 42.80134394,
+      "lon": -85.67208942
+    }
+  ],
+  "files": {
+    "folder": "outputs\\runs\\img14_buildings_verify",
+    "waypoints": "outputs\\runs\\img14_buildings_verify\\img14.waypoints",
+    "detections": "outputs\\runs\\img14_buildings_verify\\1_detections.png",
+    "route": "outputs\\runs\\img14_buildings_verify\\2_route.png",
+    "sitl_command": "sim_vehicle.py -v ArduCopter --console --map -l 42.80212472,-85.67323194,0,0",
+    "ipa_contact_sheet": "outputs\\runs\\img14_buildings_verify\\ipa_contact_sheet.png"
+  },
+  "timings_s": {
+    "parse_s": 1.065,
+    "ipa_s": 4.515,
+    "detect_s": 18.364,
+    "plan_s": 0.003,
+    "total_s": 25.157
+  }
+}

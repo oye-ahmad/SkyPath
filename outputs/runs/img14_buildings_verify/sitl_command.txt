@@ -1,0 +1,1 @@
+sim_vehicle.py -v ArduCopter --console --map -l 42.80212472,-85.67323194,0,0

@@ -1,0 +1,149 @@
+{
+  "command": "follow the roads at 60 m",
+  "parser": "gemini",
+  "llm_model": "gemini-flash-lite-latest",
+  "vlm_mode": "off",
+  "request": {
+    "classes": [
+      "road"
+    ],
+    "modes": {
+      "road": "lines"
+    },
+    "altitude_m": 60.0,
+    "return_home": true,
+    "loiter_s": 0.0,
+    "order": "shortest",
+    "max_targets": null
+  },
+  "image": {
+    "size_px": [
+      512,
+      512
+    ],
+    "metres_per_pixel": [
+      1.501,
+      1.472
+    ],
+    "nw": [
+      42.874658333333336,
+      -85.34922222222222
+    ],
+    "se": [
+      42.86788055555556,
+      -85.33978888888889
+    ]
+  },
+  "image_quality": {
+    "before": {
+      "entropy_bits": 6.532,
+      "rms_contrast": 29.45,
+      "sharpness_lap_var": 870.3,
+      "colourfulness": 25.0,
+      "mean_brightness": 168.1,
+      "noise_sigma": 5.93
+    },
+    "denoise_psnr_db": 36.26,
+    "denoise_ssim": 0.8961,
+    "gamma": 1.4,
+    "after": {
+      "entropy_bits": 7.273,
+      "rms_contrast": 46.78,
+      "sharpness_lap_var": 5946.0,
+      "colourfulness": 17.48,
+      "mean_brightness": 139.9,
+      "noise_sigma": 2.965
+    }
+  },
+  "detections": {
+    "road": {
+      "count": 3,
+      "kind": "lines",
+      "notes": {
+        "hough_raw": 82,
+        "merged": 21,
+        "validated": 3
+      }
+    }
+  },
+  "vlm": null,
+  "planning": {
+    "camera_footprint_m": 84.0,
+    "per_class": {
+      "road": {
+        "mode": "lines",
+        "segments": 3,
+        "road_length_m": 837.6
+      }
+    }
+  },
+  "metrics": {
+    "optimised": {
+      "distance_m": 1825.6,
+      "flight_time_s": 276.7,
+      "n_waypoints": 6,
+      "n_turns": 6,
+      "total_turn_deg": 585.6,
+      "coverage_pct": {
+        "road": 100.0
+      },
+      "extra": {}
+    },
+    "unoptimised_detection_order": {
+      "distance_m": 2312.4,
+      "flight_time_s": 328.3,
+      "n_waypoints": 6,
+      "n_turns": 6,
+      "total_turn_deg": 860.2,
+      "coverage_pct": null,
+      "extra": {}
+    },
+    "distance_saving_pct": 21.1,
+    "time_saving_pct": 15.7
+  },
+  "home": {
+    "lat": 42.87398055555556,
+    "lon": -85.34827888888888
+  },
+  "waypoints": [
+    {
+      "lat": 42.87189162,
+      "lon": -85.34911168
+    },
+    {
+      "lat": 42.87056784,
+      "lon": -85.34907483
+    },
+    {
+      "lat": 42.86790703,
+      "lon": -85.34620061
+    },
+    {
+      "lat": 42.8730036,
+      "lon": -85.34620061
+    },
+    {
+      "lat": 42.87156068,
+      "lon": -85.34647697
+    },
+    {
+      "lat": 42.87267266,
+      "lon": -85.34647697
+    }
+  ],
+  "files": {
+    "folder": "/home/user/w/uav_mission/outputs/runs/img17__follow_the_roads_at_60_m",
+    "waypoints": "/home/user/w/uav_mission/outputs/runs/img17__follow_the_roads_at_60_m/img17.waypoints",
+    "detections": "/home/user/w/uav_mission/outputs/runs/img17__follow_the_roads_at_60_m/1_detections.png",
+    "route": "/home/user/w/uav_mission/outputs/runs/img17__follow_the_roads_at_60_m/2_route.png",
+    "sitl_command": "sim_vehicle.py -v ArduCopter --console --map -l 42.87398056,-85.34827889,0,0",
+    "ipa_contact_sheet": "/home/user/w/uav_mission/outputs/runs/img17__follow_the_roads_at_60_m/ipa_contact_sheet.png"
+  },
+  "timings_s": {
+    "parse_s": 0.814,
+    "ipa_s": 2.496,
+    "detect_s": 0.201,
+    "plan_s": 0.0,
+    "total_s": 4.235
+  }
+}

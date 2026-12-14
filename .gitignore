@@ -1,0 +1,21 @@
+# Secrets: never commit
+.env
+*.env
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Bulky regenerated outputs (re-run scripts/plan.py to recreate them)
+outputs/runs/**/stages/
+outputs/runs/img31__*/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

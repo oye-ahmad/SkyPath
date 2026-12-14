@@ -1,0 +1,8 @@
+Class water  (tau = 30 m)
+  TP 16  FP 13  FN 15
+  Precision 0.552  Recall 0.516  F1 0.533
+  Mean localisation error of matches: 11.1 m
+  KNN error (UAV-VLA definition): mean 64.1  median 40.7  max 187.3 m
+  Total path (closed, 30 imgs): detection order 19.86 km, NN 19.38 km, NN+2-opt 19.31 km (2.8% shorter)
+  Runtime for all images: 0.83 s
+  Per-image results and overlays in outputs/eval_water

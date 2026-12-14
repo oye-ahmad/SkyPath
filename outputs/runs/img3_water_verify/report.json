@@ -1,0 +1,144 @@
+{
+  "command": "visit all lakes and ponds and come back",
+  "parser": "gemini",
+  "llm_model": "gemini-3.5-flash",
+  "vlm_mode": "verify",
+  "request": {
+    "classes": [
+      "water"
+    ],
+    "modes": {
+      "water": "points"
+    },
+    "altitude_m": 100.0,
+    "return_home": true,
+    "loiter_s": 0.0,
+    "order": "shortest",
+    "max_targets": null
+  },
+  "image": {
+    "size_px": [
+      512,
+      512
+    ],
+    "metres_per_pixel": [
+      1.502,
+      1.471
+    ],
+    "nw": [
+      43.299680555555554,
+      -85.38419166666667
+    ],
+    "se": [
+      43.292905555555556,
+      -85.37468888888888
+    ]
+  },
+  "image_quality": {
+    "before": {
+      "entropy_bits": 6.705,
+      "rms_contrast": 33.48,
+      "sharpness_lap_var": 1183.3,
+      "colourfulness": 24.64,
+      "mean_brightness": 167.6,
+      "noise_sigma": 6.672
+    },
+    "denoise_psnr_db": 36.02,
+    "denoise_ssim": 0.8934,
+    "gamma": 1.4,
+    "after": {
+      "entropy_bits": 7.379,
+      "rms_contrast": 47.36,
+      "sharpness_lap_var": 7518.9,
+      "colourfulness": 16.91,
+      "mean_brightness": 136.8,
+      "noise_sigma": 3.706
+    }
+  },
+  "detections": {
+    "water": {
+      "count": 3,
+      "kind": "points",
+      "notes": {}
+    }
+  },
+  "vlm": {
+    "water": {
+      "verified_kept": 3,
+      "verified_rejected": 0
+    }
+  },
+  "planning": {
+    "camera_footprint_m": 140.0,
+    "per_class": {
+      "water": {
+        "mode": "points",
+        "targets": 3,
+        "waypoints_after_clustering": 3,
+        "tour_length_by_method_m": {
+          "detection_order": 1574.5,
+          "nearest_neighbour": 1405.3,
+          "2opt": 1405.3,
+          "2opt_oropt": 1405.3
+        }
+      }
+    }
+  },
+  "metrics": {
+    "optimised": {
+      "distance_m": 1405.3,
+      "flight_time_s": 261.3,
+      "n_waypoints": 3,
+      "n_turns": 3,
+      "total_turn_deg": 205.5,
+      "coverage_pct": {
+        "water": 100.0
+      },
+      "extra": {}
+    },
+    "unoptimised_detection_order": {
+      "distance_m": 1405.3,
+      "flight_time_s": 261.3,
+      "n_waypoints": 3,
+      "n_turns": 3,
+      "total_turn_deg": 205.5,
+      "coverage_pct": null,
+      "extra": {}
+    },
+    "distance_saving_pct": 0.0,
+    "time_saving_pct": 0.0
+  },
+  "home": {
+    "lat": 43.29900305555555,
+    "lon": -85.38324138888889
+  },
+  "waypoints": [
+    {
+      "lat": 43.29725255,
+      "lon": -85.37765314
+    },
+    {
+      "lat": 43.29739342,
+      "lon": -85.37576463
+    },
+    {
+      "lat": 43.29919328,
+      "lon": -85.37642227
+    }
+  ],
+  "files": {
+    "folder": "outputs\\runs\\img3_water_verify",
+    "waypoints": "outputs\\runs\\img3_water_verify\\img3.waypoints",
+    "detections": "outputs\\runs\\img3_water_verify\\1_detections.png",
+    "route": "outputs\\runs\\img3_water_verify\\2_route.png",
+    "sitl_command": "sim_vehicle.py -v ArduCopter --console --map -l 43.29900306,-85.38324139,0,0",
+    "ipa_contact_sheet": "outputs\\runs\\img3_water_verify\\ipa_contact_sheet.png"
+  },
+  "timings_s": {
+    "parse_s": 1.542,
+    "ipa_s": 3.209,
+    "detect_s": 4.893,
+    "plan_s": 0.002,
+    "total_s": 10.655
+  }
+}

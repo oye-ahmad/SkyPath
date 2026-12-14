@@ -1,0 +1,35 @@
+image,class,x,y
+# DRAFT labels made by eye from the images to test the evaluation code.
+# They are NOT verified ground truth. Re-label with scripts/annotate.py and replace this
+# file (both members, then compare) before reporting any numbers.
+1,water,25,280
+2,water,432,300
+3,water,420,32
+3,water,12,245
+3,water,360,190
+3,water,460,170
+4,water,20,490
+4,water,490,490
+4,water,237,158
+8,water,445,185
+9,water,340,273
+10,water,203,200
+11,water,445,108
+12,water,50,215
+12,water,260,295
+14,water,205,270
+14,water,65,248
+15,water,318,455
+17,water,110,40
+17,water,45,195
+17,water,40,320
+17,water,35,485
+17,water,312,450
+20,water,336,443
+21,water,280,278
+21,water,158,348
+21,water,488,150
+22,water,92,165
+23,water,152,160
+25,water,405,295
+25,water,455,170

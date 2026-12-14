@@ -1,0 +1,176 @@
+{
+  "command": "map the farm fields at 120 m",
+  "parser": "gemini",
+  "llm_model": "gemini-flash-lite-latest",
+  "vlm_mode": "off",
+  "request": {
+    "classes": [
+      "field"
+    ],
+    "modes": {
+      "field": "area"
+    },
+    "altitude_m": 120.0,
+    "return_home": true,
+    "loiter_s": 0.0,
+    "order": "shortest",
+    "max_targets": null
+  },
+  "image": {
+    "size_px": [
+      512,
+      512
+    ],
+    "metres_per_pixel": [
+      1.506,
+      1.466
+    ],
+    "nw": [
+      43.215260444444446,
+      -85.59852222222221
+    ],
+    "se": [
+      43.208511111111115,
+      -85.58900883833333
+    ]
+  },
+  "image_quality": {
+    "before": {
+      "entropy_bits": 6.84,
+      "rms_contrast": 33.56,
+      "sharpness_lap_var": 578.7,
+      "colourfulness": 27.19,
+      "mean_brightness": 153.9,
+      "noise_sigma": 5.189
+    },
+    "denoise_psnr_db": 36.35,
+    "denoise_ssim": 0.8957,
+    "gamma": 1.4,
+    "after": {
+      "entropy_bits": 7.315,
+      "rms_contrast": 44.29,
+      "sharpness_lap_var": 3089.6,
+      "colourfulness": 21.12,
+      "mean_brightness": 131.0,
+      "noise_sigma": 2.965
+    }
+  },
+  "detections": {
+    "field": {
+      "count": 4,
+      "kind": "area",
+      "notes": {}
+    }
+  },
+  "vlm": null,
+  "planning": {
+    "camera_footprint_m": 168.0,
+    "per_class": {
+      "field": {
+        "mode": "area",
+        "sweep_spacing_m": 134.4,
+        "sweeps": 6,
+        "sweep_angles_deg": [
+          90.0,
+          90.0,
+          90.0,
+          90.0
+        ],
+        "target_area_m2": 280876.0
+      }
+    }
+  },
+  "metrics": {
+    "optimised": {
+      "distance_m": 4486.0,
+      "flight_time_s": 635.0,
+      "n_waypoints": 12,
+      "n_turns": 10,
+      "total_turn_deg": 989.0,
+      "coverage_pct": {
+        "field": 95.3
+      },
+      "extra": {}
+    },
+    "unoptimised_detection_order": {
+      "distance_m": 6428.6,
+      "flight_time_s": 836.8,
+      "n_waypoints": 12,
+      "n_turns": 12,
+      "total_turn_deg": 1711.0,
+      "coverage_pct": null,
+      "extra": {}
+    },
+    "distance_saving_pct": 30.2,
+    "time_saving_pct": 24.1
+  },
+  "home": {
+    "lat": 43.21458551111111,
+    "lon": -85.59757088383333
+  },
+  "waypoints": [
+    {
+      "lat": 43.21247898,
+      "lon": -85.59768158
+    },
+    {
+      "lat": 43.20852429,
+      "lon": -85.59768158
+    },
+    {
+      "lat": 43.20852429,
+      "lon": -85.59459716
+    },
+    {
+      "lat": 43.21212306,
+      "lon": -85.59459716
+    },
+    {
+      "lat": 43.20852429,
+      "lon": -85.58941311
+    },
+    {
+      "lat": 43.21137167,
+      "lon": -85.58941311
+    },
+    {
+      "lat": 43.21526044,
+      "lon": -85.58956176
+    },
+    {
+      "lat": 43.2126899,
+      "lon": -85.58956176
+    },
+    {
+      "lat": 43.21207033,
+      "lon": -85.5912346
+    },
+    {
+      "lat": 43.20852429,
+      "lon": -85.5912346
+    },
+    {
+      "lat": 43.20852429,
+      "lon": -85.59291588
+    },
+    {
+      "lat": 43.21207033,
+      "lon": -85.59291588
+    }
+  ],
+  "files": {
+    "folder": "/home/user/w/uav_mission/outputs/runs/img22__map_the_farm_fields_at_120_m",
+    "waypoints": "/home/user/w/uav_mission/outputs/runs/img22__map_the_farm_fields_at_120_m/img22.waypoints",
+    "detections": "/home/user/w/uav_mission/outputs/runs/img22__map_the_farm_fields_at_120_m/1_detections.png",
+    "route": "/home/user/w/uav_mission/outputs/runs/img22__map_the_farm_fields_at_120_m/2_route.png",
+    "sitl_command": "sim_vehicle.py -v ArduCopter --console --map -l 43.21458551,-85.59757088,0,0",
+    "ipa_contact_sheet": "/home/user/w/uav_mission/outputs/runs/img22__map_the_farm_fields_at_120_m/ipa_contact_sheet.png"
+  },
+  "timings_s": {
+    "parse_s": 1.094,
+    "ipa_s": 2.394,
+    "detect_s": 0.142,
+    "plan_s": 0.01,
+    "total_s": 4.331
+  }
+}

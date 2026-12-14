@@ -1,0 +1,200 @@
+{
+  "command": "fly over the buildings",
+  "parser": "gemini",
+  "llm_model": "gemini-flash-lite-latest",
+  "vlm_mode": "off",
+  "request": {
+    "classes": [
+      "building"
+    ],
+    "modes": {
+      "building": "points"
+    },
+    "altitude_m": 100.0,
+    "return_home": true,
+    "loiter_s": 0.0,
+    "order": "shortest",
+    "max_targets": null
+  },
+  "image": {
+    "size_px": [
+      512,
+      512
+    ],
+    "metres_per_pixel": [
+      1.505,
+      1.468
+    ],
+    "nw": [
+      43.18117465197748,
+      -85.57909078876155
+    ],
+    "se": [
+      43.17441427726903,
+      -85.56958449893962
+    ]
+  },
+  "image_quality": {
+    "before": {
+      "entropy_bits": 7.402,
+      "rms_contrast": 41.64,
+      "sharpness_lap_var": 1242.2,
+      "colourfulness": 16.55,
+      "mean_brightness": 120.5,
+      "noise_sigma": 11.861
+    },
+    "denoise_psnr_db": 36.03,
+    "denoise_ssim": 0.9509,
+    "gamma": 0.97,
+    "after": {
+      "entropy_bits": 7.852,
+      "rms_contrast": 59.91,
+      "sharpness_lap_var": 8238.2,
+      "colourfulness": 13.09,
+      "mean_brightness": 127.0,
+      "noise_sigma": 22.98
+    }
+  },
+  "detections": {
+    "building": {
+      "count": 41,
+      "kind": "points",
+      "notes": {
+        "L_threshold": 189.0,
+        "tophat_threshold": 83.3,
+        "regions_after_watershed": 123
+      }
+    }
+  },
+  "vlm": null,
+  "planning": {
+    "camera_footprint_m": 140.0,
+    "per_class": {
+      "building": {
+        "mode": "points",
+        "targets": 41,
+        "waypoints_after_clustering": 17,
+        "tour_length_by_method_m": {
+          "detection_order": 4541.5,
+          "nearest_neighbour": 2655.6,
+          "2opt": 2584.0,
+          "2opt_oropt": 2584.0,
+          "ortools_gls": 2584.0
+        }
+      }
+    }
+  },
+  "metrics": {
+    "optimised": {
+      "distance_m": 2584.0,
+      "flight_time_s": 442.0,
+      "n_waypoints": 17,
+      "n_turns": 13,
+      "total_turn_deg": 850.9,
+      "coverage_pct": {
+        "building": 100.0
+      },
+      "extra": {}
+    },
+    "unoptimised_detection_order": {
+      "distance_m": 5583.7,
+      "flight_time_s": 870.6,
+      "n_waypoints": 41,
+      "n_turns": 32,
+      "total_turn_deg": 3966.9,
+      "coverage_pct": null,
+      "extra": {}
+    },
+    "distance_saving_pct": 53.7,
+    "time_saving_pct": 49.2
+  },
+  "home": {
+    "lat": 43.18049861450663,
+    "lon": -85.57814015977935
+  },
+  "waypoints": [
+    {
+      "lat": 43.18002252,
+      "lon": -85.57617979
+    },
+    {
+      "lat": 43.17901817,
+      "lon": -85.57503244
+    },
+    {
+      "lat": 43.17859291,
+      "lon": -85.57270366
+    },
+    {
+      "lat": 43.17881932,
+      "lon": -85.57134288
+    },
+    {
+      "lat": 43.18000956,
+      "lon": -85.57020637
+    },
+    {
+      "lat": 43.17914226,
+      "lon": -85.56992047
+    },
+    {
+      "lat": 43.17806535,
+      "lon": -85.56998986
+    },
+    {
+      "lat": 43.17634201,
+      "lon": -85.56968911
+    },
+    {
+      "lat": 43.17668998,
+      "lon": -85.57186726
+    },
+    {
+      "lat": 43.17488994,
+      "lon": -85.57278926
+    },
+    {
+      "lat": 43.1746469,
+      "lon": -85.57559059
+    },
+    {
+      "lat": 43.17517522,
+      "lon": -85.57580928
+    },
+    {
+      "lat": 43.17644523,
+      "lon": -85.57603506
+    },
+    {
+      "lat": 43.17715932,
+      "lon": -85.5760568
+    },
+    {
+      "lat": 43.17750652,
+      "lon": -85.5752934
+    },
+    {
+      "lat": 43.17795288,
+      "lon": -85.57607856
+    },
+    {
+      "lat": 43.17886761,
+      "lon": -85.57664924
+    }
+  ],
+  "files": {
+    "folder": "/home/user/w/uav_mission/outputs/runs/img28__fly_over_the_buildings",
+    "waypoints": "/home/user/w/uav_mission/outputs/runs/img28__fly_over_the_buildings/img28.waypoints",
+    "detections": "/home/user/w/uav_mission/outputs/runs/img28__fly_over_the_buildings/1_detections.png",
+    "route": "/home/user/w/uav_mission/outputs/runs/img28__fly_over_the_buildings/2_route.png",
+    "sitl_command": "sim_vehicle.py -v ArduCopter --console --map -l 43.18049861,-85.57814016,0,0",
+    "ipa_contact_sheet": "/home/user/w/uav_mission/outputs/runs/img28__fly_over_the_buildings/ipa_contact_sheet.png"
+  },
+  "timings_s": {
+    "parse_s": 1.138,
+    "ipa_s": 2.986,
+    "detect_s": 0.164,
+    "plan_s": 2.053,
+    "total_s": 7.095
+  }
+}

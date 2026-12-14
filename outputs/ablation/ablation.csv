@@ -1,0 +1,50 @@
+setting,tp,fp,fn,precision,recall,f1,mean_err_m,runtime_s
+water | CLAHE=on | blur=gaussian,16,13,15,0.552,0.516,0.533,11.1,0.41
+water | CLAHE=on | blur=median,16,15,15,0.516,0.516,0.516,11.1,0.41
+water | CLAHE=on | blur=none,16,10,15,0.615,0.516,0.561,11.2,0.34
+water | CLAHE=off | blur=gaussian,11,8,20,0.579,0.355,0.44,9.1,0.27
+water | CLAHE=off | blur=median,12,7,19,0.632,0.387,0.48,11.0,0.33
+water | CLAHE=off | blur=none,11,8,20,0.579,0.355,0.44,9.3,0.23
+building | CLAHE=on | blur=gaussian,105,157,320,0.401,0.247,0.306,9.6,0.22
+building | CLAHE=on | blur=median,98,215,327,0.313,0.231,0.266,10.2,0.31
+building | CLAHE=on | blur=none,114,115,311,0.498,0.268,0.349,9.7,0.2
+building | CLAHE=off | blur=gaussian,88,101,337,0.466,0.207,0.287,9.4,0.12
+building | CLAHE=off | blur=median,87,133,338,0.395,0.205,0.27,10.1,0.19
+building | CLAHE=off | blur=none,100,108,325,0.481,0.235,0.316,8.8,0.13
+water | dark_v_max=50 | texture_max=6,10,5,21,0.667,0.323,0.435,11.2,0.33
+water | dark_v_max=60 | texture_max=6,12,7,19,0.632,0.387,0.48,11.9,0.33
+water | dark_v_max=70 | texture_max=6,12,7,19,0.632,0.387,0.48,11.6,0.33
+water | dark_v_max=80 | texture_max=6,13,9,18,0.591,0.419,0.491,11.3,0.32
+water | dark_v_max=90 | texture_max=6,13,12,18,0.52,0.419,0.464,11.1,0.33
+water | dark_v_max=100 | texture_max=6,13,19,18,0.406,0.419,0.413,11.1,0.31
+water | dark_v_max=115 | texture_max=6,14,38,17,0.269,0.452,0.337,11.3,0.32
+water | dark_v_max=50 | texture_max=9,11,9,20,0.55,0.355,0.431,10.4,0.36
+water | dark_v_max=60 | texture_max=9,14,9,17,0.609,0.452,0.519,10.8,0.32
+water | dark_v_max=70 | texture_max=9,15,10,16,0.6,0.484,0.536,11.5,0.33
+water | dark_v_max=80 | texture_max=9,16,13,15,0.552,0.516,0.533,11.1,0.4
+water | dark_v_max=90 | texture_max=9,16,32,15,0.333,0.516,0.405,11.0,0.35
+water | dark_v_max=100 | texture_max=9,17,52,14,0.246,0.548,0.34,11.8,0.32
+water | dark_v_max=115 | texture_max=9,18,78,13,0.188,0.581,0.283,11.7,0.52
+water | dark_v_max=50 | texture_max=12,11,10,20,0.524,0.355,0.423,9.8,0.36
+water | dark_v_max=60 | texture_max=12,14,10,17,0.583,0.452,0.509,9.9,0.46
+water | dark_v_max=70 | texture_max=12,15,14,16,0.517,0.484,0.5,10.5,0.43
+water | dark_v_max=80 | texture_max=12,16,29,15,0.356,0.516,0.421,9.9,0.38
+water | dark_v_max=90 | texture_max=12,17,50,14,0.254,0.548,0.347,10.8,0.35
+water | dark_v_max=100 | texture_max=12,18,72,13,0.2,0.581,0.298,11.1,0.36
+water | dark_v_max=115 | texture_max=12,18,128,13,0.123,0.581,0.203,10.0,0.38
+water | dark_v_max=50 | texture_max=15,11,10,20,0.524,0.355,0.423,9.7,0.38
+water | dark_v_max=60 | texture_max=15,14,11,17,0.56,0.452,0.5,10.0,0.38
+water | dark_v_max=70 | texture_max=15,15,23,16,0.395,0.484,0.435,10.3,0.41
+water | dark_v_max=80 | texture_max=15,16,40,15,0.286,0.516,0.368,9.6,0.58
+water | dark_v_max=90 | texture_max=15,18,70,13,0.205,0.581,0.303,11.4,0.38
+water | dark_v_max=100 | texture_max=15,18,112,13,0.138,0.581,0.224,11.0,0.35
+water | dark_v_max=115 | texture_max=15,18,220,13,0.076,0.581,0.134,9.6,0.35
+water | min_area_px=100,17,40,14,0.298,0.548,0.386,10.8,0.35
+water | min_area_px=200,16,19,15,0.457,0.516,0.485,11.1,0.43
+water | min_area_px=300,16,13,15,0.552,0.516,0.533,11.1,0.37
+water | min_area_px=500,13,9,18,0.591,0.419,0.491,11.5,0.37
+water | min_area_px=800,9,7,22,0.562,0.29,0.383,12.6,0.38
+water | morph_ksize=3,16,23,15,0.41,0.516,0.457,9.5,0.35
+water | morph_ksize=5,16,20,15,0.444,0.516,0.478,10.2,0.38
+water | morph_ksize=9,16,13,15,0.552,0.516,0.533,11.1,0.46
+water | morph_ksize=13,13,8,18,0.619,0.419,0.5,12.1,0.42

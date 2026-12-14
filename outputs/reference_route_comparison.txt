@@ -1,0 +1,14 @@
+=== Validation against the paper (their flat-earth formula, open path) ===
+Human operator total     : 63.89 km   (paper: 63.89 km)
+UAV-VLA total            : 77.74 km   (paper: 77.74 km)
+UAV-VLA KNN error        : mean 34.22 / median 26.05 / max 112.49 m   (paper: 34.22 / 26.05 / 112.49)
+Ours (NN+2-opt on human points), same formula: 59.35 km (7.1% shorter than the human)
+NOTE: the paper's formula multiplies the absolute longitude (~-85 deg) by cos(lat) per point, which inflates north-south legs; haversine numbers below are the true lengths.
+
+=== Route optimiser on the human building points (haversine) ===
+UAV-VLA open path (haversine): 59.35 km
+Open path  (paper protocol, no return): human order 59.05 km -> NN+2-opt 50.12 km  (15.1% shorter)
+Closed tour (with return-to-home)     : human order 76.35 km -> NN+2-opt 66.74 km  (12.6% shorter)
+UAV-VLA points re-ordered (closed)    : 79.72 km -> 61.53 km
+
+Per-image table written to outputs/reference_route_comparison.csv

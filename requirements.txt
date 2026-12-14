@@ -1,0 +1,13 @@
+numpy>=1.24
+opencv-python>=4.8
+scipy>=1.10
+scikit-image>=0.21
+matplotlib>=3.7
+pillow>=10.0            # GUI image display (Tkinter itself ships with Python)
+pymavlink>=2.4.40
+MAVProxy>=1.8.70
+# Optional: OR-tools TSP solver (compared against 2-opt / Or-opt when installed)
+# ortools>=9.8
+# Optional (Molmo comparison only, needs an NVIDIA GPU with >= 12 GB VRAM):
+# torch transformers accelerate bitsandbytes einops pillow
+pytest>=7.0           # tests

@@ -1,0 +1,191 @@
+{
+  "command": "fly over the buildings at 80 m",
+  "parser": "gemini",
+  "llm_model": "gemini-3.5-flash",
+  "vlm_mode": "fuse",
+  "request": {
+    "classes": [
+      "building"
+    ],
+    "modes": {
+      "building": "points"
+    },
+    "altitude_m": 80.0,
+    "return_home": true,
+    "loiter_s": 0.0,
+    "order": "shortest",
+    "max_targets": null
+  },
+  "image": {
+    "size_px": [
+      512,
+      512
+    ],
+    "metres_per_pixel": [
+      1.507,
+      1.467
+    ],
+    "nw": [
+      42.8028,
+      -85.67417777777779
+    ],
+    "se": [
+      42.79604722222222,
+      -85.66471944444444
+    ]
+  },
+  "image_quality": {
+    "before": {
+      "entropy_bits": 7.515,
+      "rms_contrast": 46.46,
+      "sharpness_lap_var": 3462.8,
+      "colourfulness": 22.01,
+      "mean_brightness": 139.6,
+      "noise_sigma": 20.756
+    },
+    "denoise_psnr_db": 30.43,
+    "denoise_ssim": 0.8962,
+    "gamma": 1.209,
+    "after": {
+      "entropy_bits": 7.851,
+      "rms_contrast": 64.8,
+      "sharpness_lap_var": 14612.7,
+      "colourfulness": 16.03,
+      "mean_brightness": 122.7,
+      "noise_sigma": 28.169
+    }
+  },
+  "detections": {
+    "building": {
+      "count": 18,
+      "kind": "points",
+      "notes": {
+        "L_threshold": 192.0,
+        "tophat_threshold": 90.3,
+        "regions_after_watershed": 50
+      }
+    }
+  },
+  "vlm": {
+    "building": {
+      "verified_kept": 14,
+      "verified_rejected": 12,
+      "vlm_points": 11,
+      "vlm_added": 4
+    }
+  },
+  "planning": {
+    "camera_footprint_m": 112.0,
+    "per_class": {
+      "building": {
+        "mode": "points",
+        "targets": 18,
+        "waypoints_after_clustering": 13,
+        "tour_length_by_method_m": {
+          "detection_order": 4534.0,
+          "nearest_neighbour": 3306.9,
+          "2opt": 2943.4,
+          "2opt_oropt": 2905.3,
+          "ortools_gls": 2905.3
+        }
+      }
+    }
+  },
+  "metrics": {
+    "optimised": {
+      "distance_m": 2905.3,
+      "flight_time_s": 435.8,
+      "n_waypoints": 13,
+      "n_turns": 11,
+      "total_turn_deg": 758.7,
+      "coverage_pct": {
+        "building": 100.0
+      },
+      "extra": {}
+    },
+    "unoptimised_detection_order": {
+      "distance_m": 5471.7,
+      "flight_time_s": 723.1,
+      "n_waypoints": 18,
+      "n_turns": 17,
+      "total_turn_deg": 1779.3,
+      "coverage_pct": null,
+      "extra": {}
+    },
+    "distance_saving_pct": 46.9,
+    "time_saving_pct": 39.7
+  },
+  "home": {
+    "lat": 42.80212472222222,
+    "lon": -85.67323194444445
+  },
+  "waypoints": [
+    {
+      "lat": 42.80270254,
+      "lon": -85.67223762
+    },
+    {
+      "lat": 42.80215261,
+      "lon": -85.67076601
+    },
+    {
+      "lat": 42.80120593,
+      "lon": -85.66973382
+    },
+    {
+      "lat": 42.80113206,
+      "lon": -85.66676244
+    },
+    {
+      "lat": 42.80250275,
+      "lon": -85.66505836
+    },
+    {
+      "lat": 42.79676302,
+      "lon": -85.66577878
+    },
+    {
+      "lat": 42.7964153,
+      "lon": -85.6674074
+    },
+    {
+      "lat": 42.79611475,
+      "lon": -85.67066874
+    },
+    {
+      "lat": 42.79750681,
+      "lon": -85.67316604
+    },
+    {
+      "lat": 42.79861533,
+      "lon": -85.6706119
+    },
+    {
+      "lat": 42.8002101,
+      "lon": -85.67049089
+    },
+    {
+      "lat": 42.80117316,
+      "lon": -85.67069303
+    },
+    {
+      "lat": 42.80120762,
+      "lon": -85.67208372
+    }
+  ],
+  "files": {
+    "folder": "outputs/runs/img14__fly_over_the_buildings_at_80_m__vlm_fuse",
+    "waypoints": "outputs/runs/img14__fly_over_the_buildings_at_80_m__vlm_fuse/img14.waypoints",
+    "detections": "outputs/runs/img14__fly_over_the_buildings_at_80_m__vlm_fuse/1_detections.png",
+    "route": "outputs/runs/img14__fly_over_the_buildings_at_80_m__vlm_fuse/2_route.png",
+    "sitl_command": "sim_vehicle.py -v ArduCopter --console --map -l 42.80212472,-85.67323194,0,0",
+    "ipa_contact_sheet": "outputs/runs/img14__fly_over_the_buildings_at_80_m__vlm_fuse/ipa_contact_sheet.png"
+  },
+  "timings_s": {
+    "parse_s": 4.193,
+    "ipa_s": 2.967,
+    "detect_s": 24.819,
+    "plan_s": 2.052,
+    "total_s": 34.81
+  }
+}
