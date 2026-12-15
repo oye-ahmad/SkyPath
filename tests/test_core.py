@@ -94,3 +94,10 @@ if __name__ == "__main__":
         if name.startswith("test_"):
             fn()
             print("ok ", name)
+
+
+def test_island_pass_finds_a_sharp_roundabout_at_its_real_scale():
+    from synthetic import sharp_roundabout_scene
+    img = sharp_roundabout_scene()
+    rb = detect_roundabouts(img, gsd_m=0.12)
+    assert len(rb) == 1 and abs(rb[0].x - 420) < 10 and abs(rb[0].y - 460) < 10

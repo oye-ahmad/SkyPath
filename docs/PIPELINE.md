@@ -72,7 +72,7 @@ collected in `ipa_contact_sheet.png`, ready for the report and the presentation.
 | Roads | lines | Sato ridge ∧ low saturation ∧ not dark, building roofs masked out → closing → **skeletonisation** → **probabilistic Hough transform** → collinear segment merging → profile validation of every segment (ridge support, differs from both flanks in brightness or saturation, homogeneous along its length, at least one smooth flank) |
 | Vegetation | area | regional texture energy ∧ darker than 40th pct ∧ coloured, ∪ excess-green → closing / opening / small-hole filling → area filter |
 | Fields | area | low regional texture ∧ not water ∧ not bright grey roof → large opening → area filter |
-| Roundabouts | points | the evaluated Hough-circle detector in `detectors/roundabout.py` |
+| Roundabouts | points | the evaluated Hough-circle detector in `detectors/roundabout.py`, with its radii converted from metres using the image's ground resolution; on sharp imagery (≤ 0.6 m/px) also an **island pass**: `HOUGH_GRADIENT_ALT` circle of the island kerb → the annulus 1–7 m outside must be grey, smooth road (brightness relative to the image's own percentiles) → island differs from the road in CIELAB colour |
 
 Optional VLM (Gemini): `--vlm verify` draws numbered dots on the image and asks which are
 real; `--vlm fuse` also asks Gemini to point at every instance ([y, x] in 0–1000) and adds

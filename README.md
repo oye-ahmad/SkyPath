@@ -182,6 +182,8 @@ python scripts/plan.py --image-file data/samples/14_utm.tif --command "fly over 
 
 The raster's affine transform and coordinate system turn every pixel into an exact latitude and longitude, so projected (UTM, Web Mercator) and slightly rotated rasters work. Because the detector was trained at about 1.5 m per pixel, the GeoTIFF is resampled to 1.5 m/px (`--gsd 0` keeps the native resolution) and capped at 2048 px; the georeference is rescaled with it. The black no-data border of a re-projected raster is ignored. Without rasterio, SkyPath reads GeoTIFFs with the pure-Python `tifffile` and supports WGS 84 / NAD83 lat/lon, Web Mercator and WGS 84 UTM zones; install `rasterio` or `pyproj` for any other coordinate system and for LZW/JPEG compressed files (`imagecodecs`). The 14_wgs84.tif sample gives exactly the same waypoints as benchmark image 14.
 
+**Ground resolution matters.** The detectors were built for the benchmark's 1.5 m per pixel. The roundabout detector converts its sizes from metres with the image's ground resolution (worked out from the corners or the GeoTIFF), and on sharp imagery (0.6 m/px or finer, such as a Google Earth screenshot at about 0.1 m/px) it adds an island pass: `HOUGH_GRADIENT_ALT` finds the circular kerb of the central island, and the candidate is kept only if the band just outside it looks like smooth grey road and the island differs from it in colour. The 30 benchmark images contain no roundabouts, so "fly over the roundabouts" correctly gives no waypoints there. For a screenshot, give its real corner coordinates: wrong corners give a wrong ground resolution.
+
 Each run writes `outputs/runs/<image>__<command>/`:
 
 | File | Content |
@@ -205,7 +207,7 @@ The flight script never changes; only the waypoint file does. It saves the flown
 ### Tests and evaluation
 
 ```bash
-python -m pytest -q tests                         # 25 unit and pipeline tests
+python -m pytest -q tests                         # 26 unit and pipeline tests
 python scripts/train_building_detector.py --ablation   # building detector: CV study + final model
 python scripts/route_on_reference.py              # route comparison vs UAV-VLA and the human
 python scripts/evaluate.py --cls building --method tophat   # earlier rule-based detectors (bright / tophat);

@@ -25,3 +25,22 @@ def pond_scene(size=512):
     cv2.circle(img, (380, 360), 30, (60, 60, 55), -1)                          # dark pond
     cv2.rectangle(img, (300, 60), (360, 100), (235, 235, 235), -1)            # white roof
     return img
+
+
+def sharp_roundabout_scene(size=900, centre=(420, 460), island_r=90, seed=0):
+    """A 0.12 m/px 'Google Earth' style roundabout: textured surroundings, smooth grey
+    asphalt ring and approach roads, a brown dirt island with a white kerb."""
+    rng = np.random.default_rng(seed)
+    img = np.clip(rng.normal((70, 110, 120), 22, (size, size, 3)), 0, 255).astype(np.uint8)
+    img = cv2.GaussianBlur(img, (5, 5), 0)                         # trees / roofs / soil
+    road = np.zeros((size, size), np.uint8)
+    cx, cy = centre
+    cv2.line(road, (0, cy - 200), (size, cy + 150), 255, 110)
+    cv2.line(road, (cx - 150, 0), (cx + 100, size), 255, 100)
+    cv2.circle(road, centre, island_r + 70, 255, -1)
+    asphalt = np.clip(rng.normal(140, 3, (size, size)), 0, 255).astype(np.uint8)
+    for c in range(3):
+        img[:, :, c][road > 0] = asphalt[road > 0]
+    cv2.circle(img, centre, island_r, (245, 245, 245), 6)          # kerb
+    cv2.circle(img, centre, island_r - 4, (95, 125, 150), -1)       # dirt island
+    return cv2.GaussianBlur(img, (3, 3), 0)

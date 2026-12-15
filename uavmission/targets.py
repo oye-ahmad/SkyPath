@@ -458,7 +458,7 @@ def extract_fields(ipa: IPAResult, params: dict | None = None) -> TargetResult:
 # ================================================================== ROUNDABOUTS
 def extract_roundabouts(ipa: IPAResult, params: dict | None = None) -> TargetResult:
     from .detectors.roundabout import detect_roundabouts
-    dets = detect_roundabouts(ipa.original, params)
+    dets = detect_roundabouts(ipa.original, params, gsd_m=getattr(ipa, "gsd_m", 1.5))
     m = np.zeros(ipa.original.shape[:2], np.uint8)
     for d in dets:
         cv2.circle(m, (int(d.x), int(d.y)), int(np.sqrt(d.area_px / np.pi)), 255, -1)
