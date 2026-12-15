@@ -42,9 +42,13 @@ def load_ground_truth(cls: str, labels_csv: Path | None, samples):
 
 def run_benchmark(cls: str, labels_csv: Path | None = None, det_params=None, pre_params=None,
                   tau_m: float = config.MATCH_THRESHOLD_M, overlay_dir: Path | None = None,
-                  image_ids=None) -> BenchmarkResult:
+                  image_ids=None, detector=None) -> BenchmarkResult:
+    """detector(img_bgr, det_params, pre_params) -> detections; default DETECTORS[cls]."""
+    detector = detector or DETECTORS[cls]
     samples = [s for s in load_benchmark() if image_ids is None or s.image_id in image_ids]
     gt = load_ground_truth(cls, labels_csv, samples)
+    if cls == "building":           # image 31 has no human labels: do not count it
+        samples = [s for s in samples if s.image_id in gt]
     res = BenchmarkResult(cls)
     knn_vals = []
     km = dict(detection_order=0.0, nn=0.0, nn_2opt=0.0)
@@ -52,7 +56,7 @@ def run_benchmark(cls: str, labels_csv: Path | None = None, det_params=None, pre
     for s in samples:
         img = s.load()
         t0 = time.perf_counter()
-        dets = DETECTORS[cls](img, det_params, pre_params)
+        dets = detector(img, det_params, pre_params)
         dt = time.perf_counter() - t0
         pred = [s.bounds.pixel_to_gps(d.x, d.y) for d in dets]
         g = gt.get(s.image_id, [])

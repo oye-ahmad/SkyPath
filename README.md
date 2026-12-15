@@ -12,7 +12,7 @@ SkyPath turns a satellite image and a plain-English command, such as *"fly over 
   &nbsp;
   <img src="docs/images/route.jpg" width="45%" alt="Optimised flight route over the detected buildings">
 </p>
-<p align="center"><em>Image 14, "fly over the buildings at 80 m": detected buildings (left) and the optimised 18-waypoint route (right), 35% shorter than visiting them in detection order.</em></p>
+<p align="center"><em>Image 14, "fly over the buildings at 80 m": buildings found by the new proposal + classifier detector (left) and the optimised 18-waypoint route (right), 66% shorter than visiting them in detection order. Image 14 is one of the training images; held-out scores are in the results table.</em></p>
 
 ---
 
@@ -21,17 +21,19 @@ SkyPath turns a satellite image and a plain-English command, such as *"fly over 
 - **Plain-English missions.** Commands are parsed by Gemini when a key is set, or by an offline keyword parser when it is not.
 - **30-stage image processing chain.** Analysis, 7-step enhancement (denoising, adaptive gamma, CLAHE, sharpening and more) and about 20 feature maps, all with saved intermediate images.
 - **Five target classes.** Buildings, water, roads, vegetation and farm fields, each with its own classical detector.
+- **Better building detection.** Multi-scale white and black top-hats, the Morphological Building Index and MSER propose regions; a gradient-boosted tree classifier on 101 hand-crafted features (shape, colour, texture, shadow, HOG) keeps the buildings. Held-out F1 rose from 0.31 to 0.60.
+- **GeoTIFF input.** Open a GeoTIFF and SkyPath reads its georeferencing (affine transform + coordinate system: WGS 84, UTM, Web Mercator, more with pyproj) instead of needing corner coordinates.
 - **Route optimisation.** Clustering by camera footprint, nearest neighbour + 2-opt + Or-opt (and OR-Tools when installed), road-following routes and lawn-mower coverage for areas.
 - **Real mission files.** Writes QGC WPL 110 `.waypoints` files for ArduPilot, Mission Planner and QGroundControl.
 - **Flight check in SITL.** A fixed pymavlink script flies the mission and reports waypoints reached and cross-track error.
-- **Fast and offline.** All 30 benchmark images are processed in under 1 second, with no GPU and no internet needed.
+- **Offline, no GPU.** A full mission (enhancement, detection, routing) takes about 10 s per image on a laptop CPU, with no internet needed.
 - **Optional VLM help.** `--vlm verify` lets Gemini remove wrong dots; `--vlm fuse` also adds targets the IPA chain missed.
 
 ## 🧭 How it works
 
 ```mermaid
 flowchart LR
-    A[Satellite image<br/>+ corner GPS] --> C
+    A[Satellite image + corner GPS<br/>or GeoTIFF] --> C
     B["Command<br/>fly over the buildings at 80 m"] --> P[Gemini / keyword parser]
     P --> C[IPA chain<br/>30 stages]
     C --> D[Class detector<br/>building · water · road · tree · field]
@@ -68,23 +70,45 @@ We evaluated SkyPath on the 30-image **UAV-VLPA-nano-30** benchmark from the UAV
 | UAV-VLA's own points, their order, closed tour | 79.72 km |
 | UAV-VLA's points re-ordered by SkyPath | **61.53 km** |
 
-### Detection: the VLM is better at finding buildings
+### Detection: buildings, before and after
 
-| Class (match radius 30 m) | Precision | Recall | F1 | KNN error (mean) |
+Ground truth is the human operator's 425 building points on images 1-30; a detection counts if it lies within 30 m of an unused ground-truth point. The new detector learns from these labels, so it is scored with **5-fold cross-validation by image**: it is trained, and its NMS radius and score threshold are tuned, on 24 images, then tested on the 6 it has never seen; the 5 held-out folds are pooled. The rule-based detectors have nothing learned and are scored on the same 30 images. Run `python scripts/train_building_detector.py --ablation` to reproduce every row (`outputs/building_detector_study.txt`).
+
+| Building detector (held-out where learned) | Precision | Recall | F1 | KNN error |
 |---|---|---|---|---|
-| SkyPath, buildings | 0.40 | 0.25 | 0.31 | 87.0 m |
-| SkyPath, water | 0.55 | 0.52 | 0.53 | 64.1 m |
-| UAV-VLA (VLM), buildings | | | | 34.2 m |
+| v1: bright-mask rules (earlier README numbers) | 0.40 | 0.25 | 0.31 | 87.0 m |
+| v1: single 61 px white top-hat rules (earlier GUI/CLI detector) | 0.22 | 0.19 | 0.20 | 103.8 m |
+| **v2: all proposals + boosted trees (now the default)** | **0.62** | **0.59** | **0.60** | **40.3 m** |
+| UAV-VLA (VLM), from their paper | | | | 34.2 m |
+
+What each classical technique adds (same classifier, same CV protocol, only the region proposals change):
+
+| Region proposals | Precision | Recall | F1 | KNN error |
+|---|---|---|---|---|
+| Single white top-hat (61 px) | 0.40 | 0.17 | 0.24 | 91.7 m |
+| Multi-scale white top-hat (15, 31, 61 px) | 0.54 | 0.21 | 0.30 | 85.3 m |
+| + black top-hat (dark and red roofs) | 0.44 | 0.36 | 0.39 | 57.9 m |
+| + Morphological Building Index | 0.55 | 0.52 | 0.53 | 43.6 m |
+| MSER only | 0.59 | 0.57 | 0.58 | 40.5 m |
+| All of the above (adopted) | 0.62 | 0.59 | 0.60 | 40.3 m |
+| All of the above, logistic regression instead of boosted trees | 0.46 | 0.58 | 0.52 | 40.4 m |
+
+Recall more than doubled (0.25 to 0.59) because the black top-hat and MSER find the dark-roofed houses in the woods that a bright-roof rule cannot see, and precision rose (0.40 to 0.62) because the classifier rejects bright soil, cars and road pieces by their colour, texture, shadow and shape together. MSER alone is almost as good as all proposals combined; the difference between them is within fold-to-fold noise. The VLM is still slightly better on KNN error (34 m vs 40 m). The features the trees use most are CIELAB a*/b* (roof colour), local texture, region size, MBI contrast and HOG.
+
+| Water (match radius 30 m) | Precision | Recall | F1 | KNN error |
+|---|---|---|---|---|
+| SkyPath, water (unchanged) | 0.55 | 0.52 | 0.53 | 64.1 m |
 
 ### Speed
 
 | System | Time for all 30 images |
 |---|---|
-| **SkyPath (IPA detection)** | **< 1 s** |
+| SkyPath v1 (bright-mask rules) | < 1 s |
+| **SkyPath v2 (proposals + classifier, incl. MBI and features)** | **about 2 min (4 s per image)** |
 | UAV-VLA (VLM) | 5 min 24 s |
 | Human operator | about 35 min |
 
-**In short:** classical image processing finds fewer buildings than a large vision-language model, but SkyPath's route optimiser beats both the human and UAV-VLA's routes, runs hundreds of times faster and works fully offline. The best result is SkyPath's planner on top of good detections, which is why the optional `--vlm fuse` mode exists.
+**In short:** with multi-scale morphology, MSER and a small classifier, classical image processing now finds most of the buildings the human operator chose (F1 0.60 on unseen images, KNN error 40 m, close to the VLM's 34 m), and SkyPath's route optimiser beats both the human's and UAV-VLA's routes, still faster than the VLM and fully offline. The optional `--vlm fuse` mode can add what the IPA chain still misses.
 
 <p align="center">
   <img src="docs/images/route_comparison.jpg" width="70%" alt="Route length comparison chart">
@@ -116,11 +140,15 @@ Without a key everything still works: commands go to the keyword parser and dete
 
 ## 🕹️ Usage
 
-**Desktop GUI** (pick an image, type a command, watch every step):
+**Desktop GUI** (open an image or GeoTIFF, type or click a command, watch every step):
 
 ```bash
 python gui.py
 ```
+
+<p align="center"><img src="docs/images/gui.jpg" width="85%" alt="SkyPath GUI with a GeoTIFF loaded and the planned route"></p>
+
+Summary cards show targets, waypoints, route length, flight time and the saving over an unoptimised route. Images zoom with the mouse wheel, pan by dragging and fit again on double-click. Ctrl+O opens an image, Ctrl+Enter plans the mission.
 
 **Command line, fully offline:**
 
@@ -145,6 +173,15 @@ python scripts/plan.py --image 14 --command "fly over the buildings" --vlm fuse 
 python scripts/plan.py --image-file my.jpg --corners NW_LAT,NW_LON,SE_LAT,SE_LON --command "fly over the buildings"
 ```
 
+**A GeoTIFF** (georeferencing read from the file, no corners needed):
+
+```bash
+python scripts/make_sample_geotiffs.py --image 14      # writes data/samples/14_wgs84.tif and 14_utm.tif
+python scripts/plan.py --image-file data/samples/14_utm.tif --command "fly over the buildings at 80 m"
+```
+
+The raster's affine transform and coordinate system turn every pixel into an exact latitude and longitude, so projected (UTM, Web Mercator) and slightly rotated rasters work. Because the detector was trained at about 1.5 m per pixel, the GeoTIFF is resampled to 1.5 m/px (`--gsd 0` keeps the native resolution) and capped at 2048 px; the georeference is rescaled with it. The black no-data border of a re-projected raster is ignored. Without rasterio, SkyPath reads GeoTIFFs with the pure-Python `tifffile` and supports WGS 84 / NAD83 lat/lon, Web Mercator and WGS 84 UTM zones; install `rasterio` or `pyproj` for any other coordinate system and for LZW/JPEG compressed files (`imagecodecs`). The 14_wgs84.tif sample gives exactly the same waypoints as benchmark image 14.
+
 Each run writes `outputs/runs/<image>__<command>/`:
 
 | File | Content |
@@ -168,9 +205,11 @@ The flight script never changes; only the waypoint file does. It saves the flown
 ### Tests and evaluation
 
 ```bash
-python -m pytest -q tests                         # 16 unit and pipeline tests
+python -m pytest -q tests                         # 25 unit and pipeline tests
+python scripts/train_building_detector.py --ablation   # building detector: CV study + final model
 python scripts/route_on_reference.py              # route comparison vs UAV-VLA and the human
-python scripts/evaluate.py --cls building         # precision, recall, KNN error
+python scripts/evaluate.py --cls building --method tophat   # earlier rule-based detectors (bright / tophat);
+                                                            # --method ml is in-sample, use the training script
 python scripts/evaluate.py --cls water
 python scripts/run_all_missions.py                # missions for all 30 images
 ```
@@ -183,6 +222,10 @@ SkyPath/
 ├── uavmission/                 the library
 │   ├── ipa_chain.py            analysis, 7-step enhancement, ~20 feature maps
 │   ├── targets.py              building / water / road / vegetation / field detectors
+│   ├── building_detector.py    building proposals (top-hats, MBI, MSER), 101 features, NMS
+│   ├── boosting.py             gradient-boosted trees + logistic regression in NumPy
+│   ├── models/                 trained building classifier (JSON)
+│   ├── geotiff.py              GeoTIFF reading, affine + CRS georeference, UTM / Web Mercator
 │   ├── planner.py              clustering, TSP, road routing, lawn-mower coverage, metrics
 │   ├── llm.py                  Gemini command parsing, VLM verify / point
 │   ├── mission_pipeline.py     runs everything, saves pictures and report
@@ -201,10 +244,10 @@ Further reading: [`docs/PROJECT_EXPLANATION.md`](docs/PROJECT_EXPLANATION.md) (e
 
 ## 🛣️ Future work
 
-- Detect dark roofs with a black top-hat path, and use several top-hat sizes.
-- Use building shadows as extra evidence to remove false detections.
-- Tune detector thresholds automatically on the human labels.
-- Add a small classical classifier (Random Forest or SVM) on hand-crafted candidate features.
+- Label more images (or a second annotator) so the building classifier has more than 425 examples to learn from.
+- Apply the same proposals + classifier approach to water and roads.
+- Use the sun direction of each image (from the metadata, or estimated from shadows) instead of testing four shadow directions.
+- Read multispectral GeoTIFF bands (near-infrared) for vegetation and water indices such as NDVI and NDWI.
 
 ## 🙏 Credits
 

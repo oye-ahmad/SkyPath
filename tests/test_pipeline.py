@@ -80,11 +80,15 @@ def test_boustrophedon_covers_a_rectangle():
 
 
 def test_full_pipeline_writes_valid_waypoints(tmp_path):
-    rep = run(scene(), B, "fly over the buildings at 70 m", tmp_path, "t", save_ipa=False)
+    # a real benchmark image: the trained building detector is meant for real roofs
+    from uavmission.dataset import get_sample
+    s = get_sample(14)
+    b = s.bounds
+    rep = run(s.load(), b, "fly over the buildings at 70 m", tmp_path, "t", save_ipa=False)
     rows = read_waypoints(rep["files"]["waypoints"])
     assert rows[1]["cmd"] == 22 and rows[1]["alt"] == 70
     assert rows[-1]["cmd"] == 20                         # return to launch
-    assert rep["detections"]["building"]["count"] >= 2
+    assert rep["detections"]["building"]["count"] >= 8
     for r in rows[2:-1]:                                  # all waypoints inside the image
-        assert B.se_lat <= r["lat"] <= B.nw_lat and B.nw_lon <= r["lon"] <= B.se_lon
+        assert b.se_lat <= r["lat"] <= b.nw_lat and b.nw_lon <= r["lon"] <= b.se_lon
     assert (tmp_path / "2_route.png").exists() and (tmp_path / "report.md").exists()

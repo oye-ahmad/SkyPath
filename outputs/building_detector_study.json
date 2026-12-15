@@ -1,0 +1,92 @@
+{
+  "bright_mask": {
+    "precision": 0.401,
+    "recall": 0.247,
+    "f1": 0.306,
+    "tp": 105,
+    "fp": 157,
+    "fn": 320,
+    "knn_m": 87.0,
+    "loc_err_m": 9.6
+  },
+  "single_tophat": {
+    "precision": 0.217,
+    "recall": 0.188,
+    "f1": 0.202,
+    "tp": 80,
+    "fp": 288,
+    "fn": 345,
+    "knn_m": 103.8,
+    "loc_err_m": 14.6
+  },
+  "All proposals + boosted trees (adopted)": {
+    "precision": 0.616,
+    "recall": 0.593,
+    "f1": 0.604,
+    "tp": 252,
+    "fp": 157,
+    "fn": 173,
+    "knn_m": 40.3,
+    "loc_err_m": 10.3
+  },
+  "All proposals + logistic regression": {
+    "precision": 0.463,
+    "recall": 0.581,
+    "f1": 0.516,
+    "tp": 247,
+    "fp": 286,
+    "fn": 178,
+    "knn_m": 40.4,
+    "loc_err_m": 10.7
+  },
+  "Single white top-hat (61 px) + boosted trees": {
+    "precision": 0.401,
+    "recall": 0.167,
+    "f1": 0.236,
+    "tp": 71,
+    "fp": 106,
+    "fn": 354,
+    "knn_m": 91.7,
+    "loc_err_m": 12.3
+  },
+  "Multi-scale white top-hat + boosted trees": {
+    "precision": 0.543,
+    "recall": 0.209,
+    "f1": 0.302,
+    "tp": 89,
+    "fp": 75,
+    "fn": 336,
+    "knn_m": 85.3,
+    "loc_err_m": 11.9
+  },
+  "+ black top-hat (dark roofs)": {
+    "precision": 0.436,
+    "recall": 0.36,
+    "f1": 0.394,
+    "tp": 153,
+    "fp": 198,
+    "fn": 272,
+    "knn_m": 57.9,
+    "loc_err_m": 12.2
+  },
+  "+ Morphological Building Index": {
+    "precision": 0.545,
+    "recall": 0.518,
+    "f1": 0.531,
+    "tp": 220,
+    "fp": 184,
+    "fn": 205,
+    "knn_m": 43.6,
+    "loc_err_m": 10.0
+  },
+  "MSER only + boosted trees": {
+    "precision": 0.593,
+    "recall": 0.569,
+    "f1": 0.581,
+    "tp": 242,
+    "fp": 166,
+    "fn": 183,
+    "knn_m": 40.5,
+    "loc_err_m": 10.3
+  }
+}
