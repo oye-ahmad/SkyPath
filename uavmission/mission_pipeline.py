@@ -155,6 +155,7 @@ def run(img_bgr: np.ndarray, bounds: GeoBounds | GeoTransform, command: str, out
 
     ipa = run_ipa_chain(img_bgr, on_stage=on_stage if progress is not None else None)
     T["ipa_s"] = time.perf_counter() - t
+    ipa.gsd_m = float(np.mean(bounds.metres_per_pixel()))     # scale-aware detectors use it
     files = {}
     if save_ipa:
         files.update({k: str(v) for k, v in save_stages(ipa, out_dir / "stages").items()})
