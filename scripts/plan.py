@@ -7,6 +7,9 @@
     python scripts/plan.py --image-file my.jpg --corners 42.88,-85.41,42.87,-85.40 \
         --command "survey the trees"
 
+    # a GeoTIFF: georeferencing (affine transform + CRS) is read from the file itself
+    python scripts/plan.py --image-file scene.tif --command "fly over the buildings"
+
     # an image path whose file name is in parsed_coordinates.csv (e.g. .../images/3.jpg)
     python scripts/plan.py --image-file ../benchmark-UAV-VLPA-nano-30/images/3.jpg \
         --command "visit all lakes and come back"
@@ -26,6 +29,7 @@ import cv2
 from uavmission import config
 from uavmission.dataset import get_sample, load_corners
 from uavmission.geo import GeoBounds
+from uavmission.geotiff import DEFAULT_GSD_M, is_geotiff, read_geotiff
 from uavmission.mission_pipeline import run
 
 
@@ -36,8 +40,12 @@ def slug(text: str) -> str:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--image", type=int, help="benchmark image id (1-30)")
-    ap.add_argument("--image-file", help="path to any north-up image")
-    ap.add_argument("--corners", help="nw_lat,nw_lon,se_lat,se_lon (for --image-file)")
+    ap.add_argument("--image-file", help="path to a GeoTIFF or any north-up image")
+    ap.add_argument("--corners", help="nw_lat,nw_lon,se_lat,se_lon (for a plain image; "
+                    "overrides a GeoTIFF's own georeferencing)")
+    ap.add_argument("--gsd", type=float, default=DEFAULT_GSD_M,
+                    help="GeoTIFF only: resample to this many metres per pixel (the detector "
+                         "is tuned for ~1.5 m/px); 0 keeps the native resolution")
     ap.add_argument("--command", "-c", help="e.g. 'fly over the buildings'")
     ap.add_argument("--vlm", choices=["off", "verify", "fuse"], default="off")
     ap.add_argument("--no-ortools", action="store_true")
@@ -49,6 +57,13 @@ def main():
     if a.image:
         s = get_sample(a.image)
         img, bounds, name = s.load(), s.bounds, f"img{a.image}"
+    elif a.image_file and not a.corners and is_geotiff(a.image_file):
+        img, bounds = read_geotiff(a.image_file, target_gsd_m=a.gsd or None)
+        name = Path(a.image_file).stem
+        print(f"GeoTIFF    : {bounds.describe()}")
+        if bounds.info["native_size_px"] != bounds.info["working_size_px"]:
+            print(f"             resampled from {bounds.info['native_size_px']} px at "
+                  f"{bounds.info['native_gsd_m']} m/px")
     elif a.image_file:
         img = cv2.imread(a.image_file)
         if img is None:

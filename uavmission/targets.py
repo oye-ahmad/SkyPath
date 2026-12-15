@@ -144,7 +144,21 @@ def slic_majority(mask: np.ndarray, seg: np.ndarray, frac: float) -> np.ndarray:
 
 # ================================================================== BUILDINGS
 def extract_buildings(ipa: IPAResult, params: dict | None = None) -> TargetResult:
-    p = {**TARGETS["building"], **(params or {})}
+    """Default: proposals + boosted-tree classifier (building_detector.py). With
+    params={"method": "tophat"} (or when the trained model file is missing) the original
+    single top-hat rule-based detector below is used."""
+    method = (params or {}).get("method", "ml")
+    if method == "ml":
+        from .building_detector import MODEL_PATH, detect_buildings_v2
+        if MODEL_PATH.exists():
+            extra = {k: v for k, v in (params or {}).items() if k != "method"}
+            dets, final, st, notes = detect_buildings_v2(ipa, extra)
+            return TargetResult("building", "points", final, dets, stages=st, notes=notes)
+    return extract_buildings_tophat(ipa, params)
+
+
+def extract_buildings_tophat(ipa: IPAResult, params: dict | None = None) -> TargetResult:
+    p = {**TARGETS["building"], **{k: v for k, v in (params or {}).items() if k != "method"}}
     F = ipa.feats
     L, S = F["L"], F["S"]
     st = {}

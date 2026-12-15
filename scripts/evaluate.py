@@ -2,6 +2,12 @@
 
     python scripts/evaluate.py --cls water --labels data/labels/water_labels_DRAFT.csv
     python scripts/evaluate.py --cls building          # GT = human operator's points
+    python scripts/evaluate.py --cls building --method tophat   # earlier detectors
+    python scripts/evaluate.py --cls building --method bright
+
+For the trained building detector (--method ml, the default) these numbers are IN-SAMPLE:
+it was trained on these images. Its honest held-out numbers come from
+scripts/train_building_detector.py (5-fold cross-validation by image).
     python scripts/evaluate.py --cls roundabout --labels data/labels/my_labels.csv
 
 Writes outputs/eval_<cls>/per_image.csv and an overlay per image
@@ -20,9 +26,23 @@ def main():
     ap.add_argument("--cls", required=True, choices=["water", "roundabout", "building"])
     ap.add_argument("--labels", type=Path)
     ap.add_argument("--tau", type=float, default=config.MATCH_THRESHOLD_M)
+    ap.add_argument("--method", choices=["ml", "tophat", "bright"], default="ml",
+                    help="building detector: ml = proposals + boosted trees (pipeline "
+                         "default), tophat = single top-hat rules, bright = bright-mask rules")
     a = ap.parse_args()
-    out = config.OUTPUT_DIR / f"eval_{a.cls}"
-    r = run_benchmark(a.cls, a.labels, tau_m=a.tau, overlay_dir=out / "overlays")
+    detector = None
+    if a.cls == "building" and a.method != "bright":
+        from uavmission.ipa_chain import run_ipa_chain
+        from uavmission.targets import extract_buildings
+        detector = lambda img, *_: extract_buildings(run_ipa_chain(img),  # noqa: E731
+                                                     {"method": a.method}).detections
+        if a.method == "ml":
+            print("NOTE: the ml detector was trained on these images, so these scores are "
+                  "in-sample.\n      Held-out numbers: python scripts/train_building_detector.py")
+    suffix = f"_{a.method}" if a.cls == "building" else ""
+    out = config.OUTPUT_DIR / f"eval_{a.cls}{suffix}"
+    r = run_benchmark(a.cls, a.labels, tau_m=a.tau, overlay_dir=out / "overlays",
+                      detector=detector)
     with open(out / "per_image.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=r.per_image[0].keys())
         w.writeheader()

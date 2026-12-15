@@ -13,6 +13,8 @@ __pycache__/
 # Bulky regenerated outputs (re-run scripts/plan.py to recreate them)
 outputs/runs/**/stages/
 outputs/runs/img31__*/
+outputs/runs/_geotiff_preview.png
+outputs/cache/
 
 # OS / editor
 .DS_Store

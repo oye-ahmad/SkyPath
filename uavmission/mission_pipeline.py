@@ -13,6 +13,7 @@ import cv2
 import numpy as np
 from .detectors.common import Detection
 from .geo import GeoBounds
+from .geotiff import GeoTransform
 from .ipa_chain import run_ipa_chain, save_stages, _caption
 from .llm import parse_command_llm, vlm_verify, vlm_point, api_key
 from . import llm as LLM
@@ -112,7 +113,7 @@ def apply_vlm(img, res: TargetResult, mode: str, log: dict) -> TargetResult:
 
 
 # ------------------------------------------------------------------ main
-def run(img_bgr: np.ndarray, bounds: GeoBounds, command: str, out_dir, name: str = "mission",
+def run(img_bgr: np.ndarray, bounds: GeoBounds | GeoTransform, command: str, out_dir, name: str = "mission",
         vlm: str = "off", use_ortools: bool = True, save_ipa: bool = True,
         progress=None) -> dict:
     """progress(kind, title, path, text) is called as results appear (used by the GUI):
@@ -169,6 +170,16 @@ def run(img_bgr: np.ndarray, bounds: GeoBounds, command: str, out_dir, name: str
     log: dict = {}
     results: list[TargetResult] = []
     building_mask = None
+    # no-data border of a re-projected GeoTIFF (pure black): nothing there is a target, and
+    # its edge creates strong false top-hat / edge responses, so drop detections near it
+    nodata = np.all(img_bgr == 0, axis=2).astype(np.uint8)
+    valid = None
+    if nodata.any():
+        n, lab = cv2.connectedComponents(nodata)
+        border = np.unique(np.r_[lab[0], lab[-1], lab[:, 0], lab[:, -1]])
+        border = border[border > 0]
+        if border.size:
+            valid = cv2.dilate(np.isin(lab, border).astype(np.uint8), np.ones((15, 15), np.uint8)) == 0
     for cls in req.classes:
         if cls == "road":
             if building_mask is None:
@@ -178,6 +189,14 @@ def run(img_bgr: np.ndarray, bounds: GeoBounds, command: str, out_dir, name: str
             r = EXTRACTORS[cls](ipa)
             if cls == "building":
                 building_mask = r.mask
+        if valid is not None:
+            h, w = valid.shape
+            r.detections = [d for d in r.detections
+                            if valid[min(max(int(d.y), 0), h - 1), min(max(int(d.x), 0), w - 1)]]
+            r.segments = [sg for sg in r.segments
+                          if all(valid[min(max(int(q[1]), 0), h - 1), min(max(int(q[0]), 0), w - 1)]
+                                 for q in sg)]
+            r.mask = (r.mask * valid).astype(r.mask.dtype)
         if cls == "field":             # roofs and water are not fields
             excl = EXTRACTORS["building"](ipa).mask | EXTRACTORS["water"](ipa).mask
             r.mask[cv2.dilate(excl, np.ones((9, 9), np.uint8)) > 0] = 0
@@ -297,7 +316,8 @@ def run(img_bgr: np.ndarray, bounds: GeoBounds, command: str, out_dir, name: str
                      loiter_s=req.loiter_s, order=req.order, max_targets=req.max_targets),
         image=dict(size_px=list(img_bgr.shape[1::-1]),
                    metres_per_pixel=[round(mx, 3), round(my, 3)],
-                   nw=[bounds.nw_lat, bounds.nw_lon], se=[bounds.se_lat, bounds.se_lon]),
+                   nw=[bounds.nw_lat, bounds.nw_lon], se=[bounds.se_lat, bounds.se_lon],
+                   georef=getattr(bounds, "info", None) or "corner coordinates (linear)"),
         image_quality=ipa.metrics,
         detections={r.cls: dict(count=len(r.detections), kind=r.kind,
                                 notes=r.notes) for r in results},
